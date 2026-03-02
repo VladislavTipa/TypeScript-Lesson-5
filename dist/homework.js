@@ -4,10 +4,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 class CardPayment {
     paymentType(payment) {
         if (payment === 'card') {
-            return `Оплата прошла через кредитку`;
+            console.log(`Оплата прошла через кредитку`);
         }
         else {
-            return 'Ошибка оплаты';
+            console.log('Ошибка оплаты кредиткой');
         }
     }
 }
@@ -15,10 +15,10 @@ class CardPayment {
 class PayPalPayment {
     paymentType(payment) {
         if (payment === 'paypal') {
-            return `Оплата прошла через PayPal`;
+            console.log(`Оплата прошла через PayPal`);
         }
         else {
-            return 'Ошибка оплаты';
+            console.log('Ошибка оплаты PayPal');
         }
     }
 }
@@ -32,15 +32,35 @@ class PaymentService {
         return this.paymentProcessor.paymentType(payment);
     }
 }
-const Test = new PaymentService(new CardPayment());
-console.log(Test.processPayment('card'));
-class InvertoryService {
+// Проверка наличия
+class InventoryService {
+    constructor() {
+        console.log(`Проверка наличия...`);
+    }
+}
+// Отправка уведомления по emil  с ID
+class NotificationService {
     orderId;
     constructor(orderId) {
         this.orderId = orderId;
+        console.log(`Отправка email с номером заказа ${orderId}...`);
     }
 }
-class NotificationService {
-}
+// Сборка всех классов в один
 class OrderHandler {
+    inventoryService;
+    notificationService;
+    paymentService;
+    constructor(inventoryService, notificationService, paymentService) {
+        this.inventoryService = inventoryService;
+        this.notificationService = notificationService;
+        this.paymentService = paymentService;
+    }
+    handlerOrder(orderId, payment) {
+        this.inventoryService;
+        this.notificationService;
+        this.paymentService.processPayment(payment);
+    }
 }
+const order = new OrderHandler(new InventoryService(), new NotificationService(123), new PaymentService(new PayPalPayment()));
+order.handlerOrder(123, 'paypal');

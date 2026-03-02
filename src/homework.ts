@@ -10,9 +10,9 @@ interface IPaymentProcessor {
 class CardPayment implements IPaymentProcessor {
   paymentType(payment: TPayment) {
     if (payment === 'card') {
-      return `Оплата прошла через кредитку`;
+      console.log(`Оплата прошла через кредитку`);
     } else {
-      return 'Ошибка оплаты';
+      console.log('Ошибка оплаты кредиткой');
     }
   }
 }
@@ -21,34 +21,54 @@ class CardPayment implements IPaymentProcessor {
 class PayPalPayment implements IPaymentProcessor {
   paymentType(payment: TPayment) {
     if (payment === 'paypal') {
-      return `Оплата прошла через PayPal`;
+      console.log(`Оплата прошла через PayPal`);
     } else {
-      return 'Ошибка оплаты';
+      console.log('Ошибка оплаты PayPal');
     }
-    
   }
 }
 
 // Абстрактный сервис для обработки платежей
-class PaymentService{
+class PaymentService {
   constructor(private paymentProcessor: IPaymentProcessor) {}
   processPayment(payment: TPayment) {
     return this.paymentProcessor.paymentType(payment);
   }
 }
 
-const Test = new PaymentService(new CardPayment());
-console.log(Test.processPayment('card'))
-
-
-class InvertoryService {
-  constructor(private orderId: number) {}
+// Проверка наличия
+class InventoryService {
+  constructor() {
+    console.log(`Проверка наличия...`);
+  }
 }
 
+// Отправка уведомления по emil  с ID
+class NotificationService {
+  constructor(private orderId: number) {
+    console.log(`Отправка email с номером заказа ${orderId}...`);
+  }
+}
 
-class NotificationService {}
-
-
+// Сборка всех классов в один
 class OrderHandler {
-  
+  constructor(
+    private inventoryService: InventoryService,
+    private notificationService: NotificationService,
+    private paymentService: PaymentService,
+  ) {}
+
+  handlerOrder(orderId: number, payment: TPayment) {
+    this.inventoryService;
+    this.notificationService;
+    this.paymentService.processPayment(payment);
+  }
 }
+
+const order = new OrderHandler(
+  new InventoryService(),
+  new NotificationService(123),
+  new PaymentService(new PayPalPayment()),
+);
+
+order.handlerOrder(123, 'paypal');
